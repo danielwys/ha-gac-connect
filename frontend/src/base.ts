@@ -102,7 +102,7 @@ export abstract class GacCard extends LitElement {
       </ha-card>`;
     }
     return html`<ha-card>
-      ${this.plate(this.plateTitle(vehicle), this.plateNote(vehicle))}
+      ${this.plate(this.plateTitle(vehicle), "")}
       ${this.body(vehicle)}
       ${this.freshness(vehicle)}
     </ha-card>`;

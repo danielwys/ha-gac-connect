@@ -171,7 +171,7 @@ var Kt=globalThis,Gt=Kt.ShadowRoot&&(Kt.ShadyCSS===void 0||Kt.ShadyCSS.nativeSha
       width: 36px;
       height: 14px;
       border-radius: 7px;
-      background: var(--switch-unchecked-track-color, color-mix(in srgb, var(--gac-ink) 32%, transparent));
+      background: var(--switch-unchecked-track-color, color-mix(in srgb, var(--gac-ink) 45%, transparent));
       transition: background-color 180ms ease-out;
     }
     .on .track {
@@ -949,7 +949,7 @@ var Kt=globalThis,Gt=Kt.ShadowRoot&&(Kt.ShadyCSS===void 0||Kt.ShadyCSS.nativeSha
           No GAC Connect vehicle was found${this.config.device?" for the chosen car":""}. Edit the card and
           pick a car, or add the GAC Connect integration first.</div>
       </ha-card>`:d`<ha-card>
-      ${this.plate(this.plateTitle(t),this.plateNote(t))}
+      ${this.plate(this.plateTitle(t),"")}
       ${this.body(t)}
       ${this.freshness(t)}
     </ha-card>`}plateTitle(t){return this.cardTitle}plateNote(t){return t.name}plate(t,n){return d`<div class="plate"><span class="ref">${P(this.glyph)}</span>

@@ -269,7 +269,7 @@ export class GacSwitch extends LitElement {
       width: 36px;
       height: 14px;
       border-radius: 7px;
-      background: var(--switch-unchecked-track-color, color-mix(in srgb, var(--gac-ink) 32%, transparent));
+      background: var(--switch-unchecked-track-color, color-mix(in srgb, var(--gac-ink) 45%, transparent));
       transition: background-color 180ms ease-out;
     }
     .on .track {
