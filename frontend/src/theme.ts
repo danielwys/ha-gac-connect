@@ -11,16 +11,16 @@ export const tokens = css`
     --gac-muted: var(--secondary-text-color, #727272);
     --gac-hair: var(--divider-color, rgba(0, 0, 0, 0.12));
     --gac-edge: var(--ha-card-border-color, var(--divider-color, rgba(0, 0, 0, 0.24)));
-    --gac-mw: #2e6db4;
-    --gac-mw-case: #1b3f6b;
-    --gac-mw-ink: #ffffff;
-    --gac-green: #1f8a4c;
-    --gac-green-case: #145c33;
-    --gac-red: #d2352b;
-    --gac-red-case: #8e1f18;
-    --gac-red-ink: #b02a21;
-    --gac-yellow: #f2c230;
-    --gac-yellow-case: #8a6a0a;
+    --gac-mw: var(--primary-color, #03a9f4);
+    --gac-mw-case: color-mix(in srgb, var(--primary-color, #03a9f4) 72%, black);
+    --gac-mw-ink: var(--text-primary-color, #ffffff);
+    --gac-green: var(--success-color, #43a047);
+    --gac-green-case: color-mix(in srgb, var(--success-color, #43a047) 72%, black);
+    --gac-red: var(--error-color, #db4437);
+    --gac-red-case: color-mix(in srgb, var(--error-color, #db4437) 72%, black);
+    --gac-red-ink: var(--error-color, #db4437);
+    --gac-yellow: var(--warning-color, #ffa600);
+    --gac-yellow-case: color-mix(in srgb, var(--warning-color, #ffa600) 72%, black);
     --gac-minor: var(--secondary-background-color, #f5f5f5);
     --gac-minor-case: var(--disabled-text-color, #bdbdbd);
     --gac-road: var(--secondary-text-color, #727272);
@@ -41,16 +41,16 @@ export const tokens = css`
     --gac-muted: var(--secondary-text-color, #9b9b9b);
     --gac-hair: var(--divider-color, rgba(225, 225, 225, 0.12));
     --gac-edge: var(--ha-card-border-color, var(--divider-color, rgba(225, 225, 225, 0.24)));
-    --gac-mw: #3f86d4;
-    --gac-mw-case: #9cc4ef;
-    --gac-mw-ink: #0c1a2b;
-    --gac-green: #34a866;
-    --gac-green-case: #9ad9b2;
-    --gac-red: #e0493e;
-    --gac-red-case: #f3a49d;
-    --gac-red-ink: #f08a80;
-    --gac-yellow: #f2c230;
-    --gac-yellow-case: #f7dd8a;
+    --gac-mw: var(--primary-color, #03a9f4);
+    --gac-mw-case: color-mix(in srgb, var(--primary-color, #03a9f4) 55%, white);
+    --gac-mw-ink: var(--text-primary-color, #ffffff);
+    --gac-green: var(--success-color, #43a047);
+    --gac-green-case: color-mix(in srgb, var(--success-color, #43a047) 55%, white);
+    --gac-red: var(--error-color, #db4437);
+    --gac-red-case: color-mix(in srgb, var(--error-color, #db4437) 55%, white);
+    --gac-red-ink: var(--error-color, #db4437);
+    --gac-yellow: var(--warning-color, #ffa600);
+    --gac-yellow-case: color-mix(in srgb, var(--warning-color, #ffa600) 55%, white);
     --gac-minor: var(--secondary-background-color, #282828);
     --gac-minor-case: var(--disabled-text-color, #6f6f6f);
     --gac-road: var(--secondary-text-color, #9b9b9b);
@@ -91,15 +91,14 @@ export const base = css`
     align-items: center;
     gap: 8px;
     padding: 0 16px;
-    border-bottom: 1px solid var(--gac-hair);
   }
   .ref {
     width: 24px;
     height: 24px;
     flex: none;
-    border: 1px solid var(--gac-ink);
     display: grid;
     place-items: center;
+    color: var(--gac-muted);
   }
   .ref svg {
     width: 16px;
@@ -122,7 +121,7 @@ export const base = css`
     max-width: 45%;
   }
   .lab {
-    font: 500 12px/16px var(--gac-text);
+    font: 400 13px/18px var(--gac-text);
     letter-spacing: normal;
     text-transform: none;
     color: var(--gac-muted);
@@ -134,16 +133,16 @@ export const base = css`
     border-top: 1px solid var(--gac-hair);
   }
   .fig {
-    font: 400 40px/1 var(--gac-text);
+    font: 400 32px/1.1 var(--gac-text);
     font-variant-numeric: tabular-nums lining-nums;
     letter-spacing: normal;
   }
   .fig small,
   .unit {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 400;
     color: var(--gac-muted);
-    letter-spacing: 0.02em;
+    letter-spacing: normal;
   }
   .num {
     font-family: var(--gac-label);

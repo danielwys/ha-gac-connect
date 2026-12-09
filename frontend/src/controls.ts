@@ -96,7 +96,7 @@ export class GacAction extends LitElement {
       letter-spacing: normal;
       color: var(--gac-ink);
       background: var(--gac-paper);
-      border: 1px solid var(--gac-edge);
+      border: 0;
       border-radius: var(--ha-border-radius-md, 8px);
       cursor: pointer;
       overflow: hidden;
@@ -266,18 +266,14 @@ export class GacSwitch extends LitElement {
     .track {
       position: relative;
       display: block;
-      /* The original 20 px thumb on a 16 px track, with the track drawn 5 px shorter at each end
-         than the thumb's travel, so the thumb covers its square corners at either end. */
-      width: 38px;
-      height: 16px;
-      border-radius: 1px;
-      background: var(--gac-minor);
-      box-shadow: 0 0 0 1px var(--gac-minor-case), inset 0 0 0 1px var(--gac-minor-case);
-      transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+      width: 36px;
+      height: 14px;
+      border-radius: 7px;
+      background: var(--switch-unchecked-track-color, color-mix(in srgb, var(--gac-ink) 32%, transparent));
+      transition: background-color 180ms ease-out;
     }
     .on .track {
       background: var(--gac-mw);
-      box-shadow: 0 0 0 1px var(--gac-mw-case);
     }
     .knob {
       position: absolute;
@@ -286,13 +282,13 @@ export class GacSwitch extends LitElement {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: var(--gac-minor);
-      border: 1.5px solid var(--gac-ink);
-      transform: translate(-7px, -50%);
+      background: var(--switch-unchecked-button-color, var(--card-background-color, #ffffff));
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transform: translate(-2px, -50%);
       transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .on .knob {
-      transform: translate(25px, -50%);
+      transform: translate(18px, -50%);
     }
     .pending .track {
       background: var(--gac-water);
@@ -398,8 +394,8 @@ export class GacSegments extends LitElement {
     }
     div {
       display: flex;
-      border: 1px solid var(--gac-edge);
-      border-radius: 2px;
+      border: 0;
+      border-radius: var(--ha-border-radius-md, 8px);
       background: var(--gac-paper);
     }
     button {
@@ -498,8 +494,8 @@ export class GacStepper extends LitElement {
       display: flex;
       align-items: stretch;
       height: 48px;
-      border: 1px solid var(--gac-edge);
-      border-radius: 2px;
+      border: 0;
+      border-radius: var(--ha-border-radius-md, 8px);
       background: var(--gac-paper);
     }
     button {
@@ -1023,7 +1019,7 @@ export class GacChoice extends LitElement {
       color: var(--gac-ink);
       background: var(--gac-paper);
       border: 1px solid var(--gac-edge);
-      border-radius: 2px;
+      border-radius: var(--ha-border-radius-md, 8px);
       cursor: pointer;
     }
     .current svg {
@@ -1043,7 +1039,7 @@ export class GacChoice extends LitElement {
       margin: 4px 0 0;
       padding: 0;
       border: 1px solid var(--gac-edge);
-      border-radius: 2px;
+      border-radius: var(--ha-border-radius-md, 8px);
       background: var(--gac-paper);
     }
     li + li {
