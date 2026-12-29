@@ -13,19 +13,22 @@ budgets or cut short a pause the service asked for.
 from __future__ import annotations
 
 import asyncio
+import inspect
 
 import aiohttp
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
+import gac_connect.client as gac_client_module
+import gac_connect.const as gac_const_module
 from gac_connect.const import PROFILE_MATERIAL, RECOVERY_PAUSE, REGIONS
 from gac_connect.keys import Material, load_material
 from gac_connect.limits import DEFAULT_LIMITER
 from gac_connect.session import TokenStore
 
 from .api import GacClient
-from .const import DOMAIN
+from .const import DOMAIN, GAC_APP_VERSION
 
 LIMITS_KEY = f"{DOMAIN}.request_limits"
 _LIMITS_READY = f"{DOMAIN}_limits_ready"
@@ -83,6 +86,42 @@ async def async_client_timezone(hass: HomeAssistant, region: str) -> str:
     return zone
 
 
+def _version_key(value: object) -> tuple[int, ...]:
+    if not isinstance(value, str) or not value.strip():
+        return ()
+    parts = value.strip().split(".")
+    if not all(part.isdigit() for part in parts):
+        return ()
+    return tuple(int(part) for part in parts)
+
+
+def advertised_app_version() -> str:
+    """The app version to send: the newer of the library's default and ours."""
+    library = getattr(gac_client_module, "APP_VERSION", "")
+    if _version_key(library) >= _version_key(GAC_APP_VERSION):
+        return library
+    return GAC_APP_VERSION
+
+
+def _apply_app_version() -> dict[str, str]:
+    """Make the client advertise a version GAC accepts for SMS code sends.
+
+    gac-connect 0.5.0 hardcodes APP_VERSION = "2.0.25". GAC refuses code sends
+    (1004002015 / "try again later (1001)") from versions it considers old. The
+    header is not signed (see gac_connect.signing.MAIN_FIELDS), so raising it
+    does not invalidate requests. Prefer the library's app_version argument
+    when a release provides one (PR wattferry/gac-connect#7); otherwise patch
+    the module constant its request builders read.
+    """
+    version = advertised_app_version()
+    if "app_version" in inspect.signature(GacClient.__init__).parameters:
+        return {"app_version": version}
+    if version != getattr(gac_client_module, "APP_VERSION", None):
+        gac_client_module.APP_VERSION = version
+        gac_const_module.APP_VERSION = version
+    return {}
+
+
 async def async_build_client(
     hass: HomeAssistant,
     region: str,
@@ -96,4 +135,6 @@ async def async_build_client(
     # the wrong key and the backend rejects it outright.
     bundle = PROFILE_MATERIAL[REGIONS[region]["profile"]]
     material: Material = await hass.async_add_executor_job(load_material, bundle)
-    return GacClient(region, http, store, material=material, timezone=await async_client_timezone(hass, region))
+    version_kwargs = _apply_app_version()
+    return GacClient(region, http, store, material=material,
+                     timezone=await async_client_timezone(hass, region), **version_kwargs)

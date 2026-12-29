@@ -62,7 +62,10 @@ which brings `aiomqtt` for the optional push feed (see **Allow unencrypted push 
 2. Solve the slide puzzle that opens (drag the piece into the gap, then Verify;
    arrow keys move it one pixel). A miss shows a new puzzle.
 3. Enter the SMS code. A mistyped code can be entered again; if it has expired,
-   start again for a new one.
+   start again for a new one. If the puzzle is accepted but the code is refused with
+   `Verification code sending failed. Please try again later. (1001)`, GAC has raised
+   the app version it accepts; see
+   [Sign-in SMS codes and the GAC app version](docs/fork-notes.md#sign-in-sms-codes-and-the-gac-app-version).
 4. Choose the vehicle, and whether to allow remote unlocking, charging connector unlock and remote shutdown.
 
 Regions: Australia, Brazil, Cambodia, Finland, Greece, Hong Kong, Indonesia,

@@ -38,6 +38,14 @@ VEHICLE_SHUTDOWN_COMMANDS: Final = frozenset({"vehicle-power-off", "power-off", 
 
 DEFAULT_SCAN_INTERVAL: Final = 300     # seconds
 MIN_SCAN_INTERVAL: Final = 60
+
+# The GAC app version this client advertises in the gateway's
+# fnc-fnc-os-version-type header. GAC refuses SMS sign-in codes (result
+# 1004002015, "Verification code sending failed. Please try again later.
+# (1001)") from app versions it considers old, even though the slide puzzle
+# passes. gac-connect 0.5.0 still sends 2.0.25; this is the current GAC app
+# release. Raise it when GAC ships a newer app and sign-in starts failing again.
+GAC_APP_VERSION: Final = "2.0.35"
 DEFAULT_ENABLE_TRACKER: Final = False
 DEFAULT_AC_MINUTES: Final = 30       # minutes an A/C run lasts
 

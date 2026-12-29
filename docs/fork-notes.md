@@ -80,6 +80,23 @@ The upstream migration moves credentials from the config entry into a private at
 downgrade is not a reliable rollback. Restore the full backup if necessary; fresh GAC
 authentication may still be needed because the server rotates refresh tokens.
 
+## Sign-in SMS codes and the GAC app version
+
+GAC refuses SMS sign-in codes from app versions it considers old. The slide puzzle is
+accepted, then the send is refused with result `1004002015` and the message
+"Verification code sending failed. Please try again later. (1001)". The refusal is not
+a rate limit: the official app still delivers the SMS to the same number. The
+`fnc-fnc-os-version-type` header carries the app version, is not part of the request
+signature, and the `gac-connect==0.5.0` library still sends `2.0.25`.
+
+The integration advertises the newer of the library's default and `GAC_APP_VERSION` in
+[`const.py`](../custom_components/gac_connect/const.py) (currently `2.0.35`) on both the
+account API and the IoV gateway. When GAC ships a new app version and sign-in starts
+failing with `(1001)`, raise `GAC_APP_VERSION` to the version shown on the GAC app's
+store page. Once the library ships this itself
+([wattferry/gac-connect#7](https://github.com/wattferry/gac-connect/pull/7)), the
+integration uses its `app_version` argument instead of the constant.
+
 ## Validation
 
 The [Validate workflow](https://github.com/danielwys/ha-gac-connect/actions/workflows/validate.yml)
