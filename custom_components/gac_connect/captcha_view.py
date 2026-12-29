@@ -27,6 +27,19 @@ from .const import DOMAIN
 CAPTCHA_URL = "/api/gac_connect/captcha"
 CAPTCHA_SECONDS = 600
 
+_SIGN_IN_VERSION_HINT = (
+    " This usually means GAC requires a newer app version than the integration advertises."
+    " Update GAC Connect; if that does not help, see 'Sign-in SMS codes and the GAC app"
+    " version' in the fork notes."
+)
+
+
+def sign_in_failure_message(message: str) -> str:
+    """Add an actionable hint to GAC's version-related SMS refusal."""
+    if "(1001)" in message or "1004002015" in message:
+        return f"{message}{_SIGN_IN_VERSION_HINT}"
+    return message
+
 
 def flow_state(hass: HomeAssistant) -> dict[str, dict[str, Any]]:
     return hass.data.setdefault(DOMAIN, {}).setdefault("flows", {})
@@ -90,6 +103,8 @@ class GacCaptchaView(HomeAssistantView):
         task = state["verification_task"] = asyncio.current_task()
         try:
             result = await session.submit(x)
+            if result.get("failed") and isinstance(session.message, str):
+                session.message = sign_in_failure_message(session.message)
         finally:
             if state.get("verification_task") is task:
                 state.pop("verification_task", None)

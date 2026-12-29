@@ -1,4 +1,5 @@
 import asyncio
+import json
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
@@ -150,6 +151,27 @@ def test_a_right_slide_resumes_the_flow_once_and_a_wrong_one_shows_a_new_puzzle(
         assert client.request_sms.await_count == 2 and hass.config_entries.flow.async_configure.call_count == 1
         state = await GacCaptchaView().get(request)
         assert state.status == 200
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("message,has_hint", [
+    ("could not send SMS code: Verification code sending failed. Please try again later. (1001)", True),
+    ("could not send SMS code: refused (1004002015)", True),
+    ("could not send SMS code: this mobile phone number is not registered", False),
+])
+def test_version_refused_sms_shows_an_actionable_hint(tmp_path, message, has_hint):
+    from gac_connect.errors import LoginError
+
+    async def run():
+        hass = HomeAssistant(str(tmp_path))
+        request, client = pending(hass)
+        client.request_sms.side_effect = LoginError(message)
+        response = await GacCaptchaView().post(request)
+        assert response.status == 200 and json.loads(response.text) == {"ok": False, "failed": True}
+        state = json.loads((await GacCaptchaView().get(request)).text)
+        assert state["status"] == "failed" and state["msg"].startswith(message)
+        hint = "see 'Sign-in SMS codes and the GAC app version' in the fork notes"
+        assert (hint in state["msg"]) is has_hint
     asyncio.run(run())
 
 
